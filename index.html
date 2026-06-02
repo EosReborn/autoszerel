@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IronClad Auto Service | Precíz diagnosztika és korrekt javítás</title>
+  <meta name="description" content="Modern autószerviz demóoldal HU/EN nyelven." />
+  <meta name="keywords" content="autószerviz,diagnosztika,gyors szerviz,Budapest,IronClad" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111214;
+      --dark2: #18191d;
+      --border: #2a2b30;
+      --muted: #5a5c65;
+      --light: #9ca0aa;
+      --white: #f0f0f0;
+      --accent: #e8b84b;
+      --accent2: #c9a03a;
+      --red: #c0392b;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 68px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.6rem;
+      text-decoration: none; color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 1.3rem; letter-spacing: 0.08em;
+    }
+    .logo-ic {
+      background: var(--accent); color: var(--black);
+      padding: 2px 6px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em;
+    }
+    nav { display: flex; align-items: center; gap: 2rem; }
+    nav a {
+      text-decoration: none; color: var(--light);
+      font-size: 0.85rem; letter-spacing: 0.04em; font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+    .header-right { display: flex; align-items: center; gap: 1.5rem; }
+    .lang-switch { display: flex; gap: 0.3rem; }
+    .lang-switch a {
+      font-size: 0.75rem; text-decoration: none; color: var(--muted);
+      letter-spacing: 0.05em; font-weight: 600;
+      padding: 2px 4px;
+      transition: color 0.2s;
+    }
+    .lang-switch a.active, .lang-switch a:hover { color: var(--accent); }
+    .phone-link { color: var(--light); text-decoration: none; font-size: 0.85rem; font-weight: 500; }
+    .btn {
+      display: inline-block; text-decoration: none;
+      padding: 0.5rem 1.3rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em;
+      text-transform: uppercase; border: none; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: var(--black); }
+    .btn-primary:hover { background: var(--accent2); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; min-height: 100vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://ironclad-auto.kochdigitalstudio.hu/demo/ironclad/hero-garage-wide.png') center/cover no-repeat;
+      opacity: 0.35;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(10,10,10,0.95) 45%, rgba(10,10,10,0.4) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 8rem 2.5rem 4rem;
+      max-width: 660px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.7rem; letter-spacing: 0.18em; font-weight: 600;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge::before {
+      content: ''; display: block; width: 20px; height: 1px; background: var(--accent);
+    }
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: clamp(2.8rem, 6vw, 4.5rem);
+      line-height: 1.05; text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .hero-sub {
+      color: var(--light); font-size: 1.05rem; line-height: 1.7;
+      margin-bottom: 2.5rem; max-width: 500px;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-stats {
+      position: absolute; bottom: 3rem; right: 2.5rem; z-index: 2;
+      background: rgba(18,19,22,0.85);
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.8rem;
+      backdrop-filter: blur(8px);
+    }
+    .hero-stats-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem; font-weight: 800; color: var(--accent);
+    }
+    .hero-stats-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 6rem 2.5rem; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.7rem; letter-spacing: 0.18em; font-weight: 600;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 20px; height: 1px; background: var(--accent);
+    }
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: clamp(2rem, 4.5vw, 3.2rem);
+      text-transform: uppercase; line-height: 1.1; margin-bottom: 1.5rem;
+    }
+    h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.3rem;
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ── CAR PICKER ── */
+    #picker { background: var(--dark2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 3rem 2.5rem; }
+    .picker-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.4rem; text-transform: uppercase;
+      margin-bottom: 1.5rem; text-align: center;
+    }
+    .car-grid {
+      display: flex; flex-wrap: wrap; gap: 0.8rem;
+      justify-content: center;
+    }
+    .car-btn {
+      padding: 0.5rem 1.2rem;
+      border: 1px solid var(--border);
+      background: transparent; color: var(--light);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600; font-size: 0.9rem; letter-spacing: 0.06em;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .car-btn:hover, .car-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(232,184,75,0.06); }
+    .picker-footer { text-align: center; margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; }
+
+    /* ── FEATURES ── */
+    #features { background: var(--black); }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; margin-top: 3rem;
+    }
+    .feature-card {
+      border: 1px solid var(--border); padding: 1.8rem 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .feature-card:hover { border-color: var(--accent); }
+    .feature-icon {
+      width: 36px; height: 36px; margin-bottom: 1rem;
+      color: var(--accent);
+    }
+    .feature-card h3 { font-size: 1rem; margin-bottom: 0.6rem; }
+    .feature-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--dark2); }
+    .services-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5px; background: var(--border); }
+    .service-card {
+      position: relative; overflow: hidden;
+      background: var(--dark); aspect-ratio: 4/3;
+      cursor: pointer;
+    }
+    .service-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.55; transition: opacity 0.3s, transform 0.4s;
+    }
+    .service-card:hover img { opacity: 0.75; transform: scale(1.04); }
+    .service-label {
+      position: absolute; top: 1rem; left: 1rem;
+      font-size: 0.65rem; letter-spacing: 0.18em; font-weight: 700;
+      color: var(--accent); text-transform: uppercase;
+    }
+    .service-name {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.4rem; text-transform: uppercase;
+    }
+
+    /* ── PROCESS ── */
+    #process { background: var(--black); }
+    .process-header { max-width: 600px; margin-bottom: 4rem; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0; }
+    .step {
+      padding: 2rem 1.5rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .step:nth-child(even) { background: rgba(255,255,255,0.015); }
+    .step-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 0.7rem; letter-spacing: 0.2em;
+      color: var(--muted); margin-bottom: 0.8rem;
+    }
+    .step h3 { font-size: 1rem; margin-bottom: 0.5rem; }
+    .step p { font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+    .process-cta {
+      margin-top: 3rem; padding: 2.5rem; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+    }
+    .process-cta h3 { font-size: 1.3rem; }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--dark2); }
+    .gallery-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5px; background: var(--border); }
+    .gallery-item { position: relative; overflow: hidden; aspect-ratio: 16/10; background: var(--dark); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: opacity 0.3s; }
+    .gallery-item:hover img { opacity: 0.8; }
+    .gallery-item-tag {
+      position: absolute; top: 1rem; left: 1rem;
+      font-size: 0.65rem; letter-spacing: 0.18em; font-weight: 700;
+      color: var(--accent); text-transform: uppercase;
+    }
+    .gallery-item-title {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.3rem; text-transform: uppercase;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--black); }
+    .contact-label {
+      font-size: 0.7rem; letter-spacing: 0.18em; font-weight: 700;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      margin-top: 3rem; align-items: start;
+    }
+    .contact-info-block { display: flex; flex-direction: column; gap: 2rem; }
+    .info-row { display: flex; flex-direction: column; gap: 0.3rem; }
+    .info-label { font-size: 0.72rem; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .info-val { font-size: 1rem; color: var(--white); }
+    .contact-actions { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+    .map-box {
+      background: var(--dark2); border: 1px solid var(--border);
+      aspect-ratio: 4/3; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0.5rem;
+      color: var(--muted); font-size: 0.85rem;
+    }
+    .map-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #13141a 0%, #1a1b22 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.8rem;
+    }
+    .map-pin { font-size: 2.5rem; }
+    .map-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1rem; text-transform: uppercase; color: var(--white);
+    }
+    .map-addr { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); border-top: 1px solid var(--border);
+      padding: 4rem 2.5rem 2rem;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 3rem;
+    }
+    .footer-about p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-top: 1rem; }
+    .footer-social { display: flex; gap: 1rem; margin-top: 1.2rem; }
+    .footer-social a {
+      width: 34px; height: 34px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); text-decoration: none; font-size: 0.75rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .footer-social a:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 0.9rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--white); margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li a {
+      text-decoration: none; font-size: 0.85rem; color: var(--muted);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-col ul li { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 1.5rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap;
+      gap: 1rem; font-size: 0.78rem; color: var(--muted);
+    }
+    .footer-bottom a { color: var(--muted); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--accent); }
+    .footer-legal { display: flex; gap: 1.5rem; }
+    .demo-notice {
+      background: rgba(232,184,75,0.08); border: 1px solid rgba(232,184,75,0.2);
+      padding: 0.6rem 1.2rem; font-size: 0.78rem; color: var(--muted);
+      text-align: center; margin-top: 1rem;
+    }
+    .demo-notice a { color: var(--accent); text-decoration: none; }
+
+    /* ── MOBILE STRIP ── */
+    .mobile-strip {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 99;
+      background: var(--dark); border-top: 1px solid var(--border);
+      padding: 0.75rem 1.2rem;
+      gap: 0.6rem;
+    }
+    .mobile-strip a { flex: 1; text-align: center; font-size: 0.8rem; }
+
+    /* ── DIVIDER ── */
+    .divider { width: 40px; height: 2px; background: var(--accent); margin-bottom: 1.5rem; }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stats { display: none; }
+      .mobile-strip { display: flex; }
+      body { padding-bottom: 60px; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 4rem 1.2rem; }
+      header { padding: 0 1.2rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">
+    <span class="logo-ic">IC</span>
+    IRONCLAD
+  </a>
+  <nav>
+    <a href="#features">Szolgáltatások</a>
+    <a href="#services">Diagnosztika</a>
+    <a href="#gallery">Munkáink</a>
+    <a href="#contact">Kapcsolat</a>
+  </nav>
+  <div class="header-right">
+    <div class="lang-switch">
+      <a href="#" class="active">hu</a>
+      <a href="#">en</a>
+    </div>
+    <a href="tel:+36301234567" class="phone-link">+36 30 123 4567</a>
+    <a href="#contact" class="btn btn-primary">Időpont</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Digital Diagnostic Ready</div>
+    <h1>Precíz&nbsp;diagnosztika.<br>Korrekt&nbsp;javítás.</h1>
+    <p class="hero-sub">Modern műhelyfolyamat, átlátható árak, gyors időpont Budapest szívében. Nem ígérgetünk, hanem mérünk, dokumentálunk és javítunk.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary">Időpontfoglalás</a>
+      <a href="#features" class="btn btn-outline">Aktuális árlista</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stats-num">240+</div>
+    <div class="hero-stats-label">elégedett ügyfél havonta</div>
+  </div>
+</section>
+
+<!-- CAR PICKER -->
+<div id="picker">
+  <div class="container">
+    <p class="picker-title">Milyen autóról van szó?</p>
+    <div class="car-grid" id="carGrid">
+      <button class="car-btn" onclick="selectCar(this)">Audi</button>
+      <button class="car-btn" onclick="selectCar(this)">BMW</button>
+      <button class="car-btn" onclick="selectCar(this)">Ford</button>
+      <button class="car-btn" onclick="selectCar(this)">Mercedes</button>
+      <button class="car-btn" onclick="selectCar(this)">Toyota</button>
+      <button class="car-btn" onclick="selectCar(this)">Volkswagen</button>
+      <button class="car-btn" onclick="selectCar(this)">Volvo</button>
+      <button class="car-btn" onclick="selectCar(this)">Egyéb</button>
+    </div>
+    <div class="picker-footer">
+      <button class="btn btn-outline" onclick="resetCar()">↩ Vissza</button>
+      <a href="#contact" class="btn btn-primary">Folytatás</a>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="container">
+    <div class="section-label">Miért mi?</div>
+    <h2>Szakértő kezekben az<br>Ön biztonsága</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <h3>Fotós jegyzőkönyv</h3>
+        <p>Minden talált hibát és kopott alkatrészt lefotózunk, így pontosan látja, miért fizet.</p>
+      </div>
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/>
+        </svg>
+        <h3>Átlátható árazás</h3>
+        <p>Nincs rejtett költség. A javítás előtt fix áras ajánlatot kap jóváhagyásra.</p>
+      </div>
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <h3>Műszaki garancia</h3>
+        <p>Minden elvégzett munkára és beépített alkatrészre teljes körű garanciát vállalunk.</p>
+      </div>
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/>
+        </svg>
+        <h3>Műhely tisztaság</h3>
+        <p>A precizitás a környezettel kezdődik. Modern, tiszta műhelyben dolgozunk.</p>
+      </div>
+      <div class="feature-card">
+        <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <h3>Gyors diagnosztika</h3>
+        <p>OBD és mechanikai vizsgálattal 30 percen belül pontos képet adunk az autó állapotáról.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="section-label">Szolgáltatások</div>
+        <h2>Legyen szó időszakos<br>szervizről vagy komplex<br>diagnosztikáról</h2>
+      </div>
+      <a href="#contact" class="btn btn-outline">Összes szolgáltatás</a>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <img src="https://ironclad-auto.kochdigitalstudio.hu/demo/ironclad/diag-laptop-obd.png" alt="Diagnosztika" />
+        <div class="service-label">DIGITAL</div>
+        <div class="service-name">Diagnosztika</div>
+      </div>
+      <div class="service-card">
+        <img src="https://ironclad-auto.kochdigitalstudio.hu/demo/ironclad/brakes-beforeafter.png" alt="Fékrendszer" />
+        <div class="service-label">SAFETY</div>
+        <div class="service-name">Fékrendszer</div>
+      </div>
+      <div class="service-card">
+        <img src="https://ironclad-auto.kochdigitalstudio.hu/demo/ironclad/suspension-inspection.png" alt="Felfüggesztés" />
+        <div class="service-label">DRIVING</div>
+        <div class="service-name">Felfüggesztés</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="process-header">
+      <div class="section-label">Munkafolyamat</div>
+      <h2>Hogyan dolgozunk?</h2>
+      <p style="color:var(--muted); font-size:0.95rem; line-height:1.7;">A modern szervizelés nem titokzatos folyamat. Lépésről lépésre dokumentáljuk a munkát, hogy Ön is pontosan lássa, mi történik.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">STEP 01</div>
+        <h3>Bevétel</h3>
+        <p>Állapotfelvétel, ügyfélpanaszok rögzítése és a jármű átvétele.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 02</div>
+        <h3>Diagnosztika</h3>
+        <p>Műszeres mérések és mechanikai ellenőrzés a hiba feltárásához.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 03</div>
+        <h3>Fotós jegyzőkönyv</h3>
+        <p>Minden hibát lefotózunk és elküldjük Önnek jóváhagyásra.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 04</div>
+        <h3>Ajánlatadás</h3>
+        <p>Fix áras, átlátható ajánlat a szükséges javításokra.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 05</div>
+        <h3>Javítás</h3>
+        <p>Szakszerű munka gyári vagy prémium utángyártott alkatrészekkel.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">STEP 06</div>
+        <h3>Átadás</h3>
+        <p>Tesztkör, tisztítás és a munkalap átadása dokumentációval.</p>
+      </div>
+    </div>
+    <div class="process-cta">
+      <h3>Készen áll a javításra?</h3>
+      <a href="#contact" class="btn btn-primary">Időpontot foglalok</a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header">
+      <div>
+        <div class="section-label">Referenciák</div>
+        <h2>Eredményeink</h2>
+        <p style="color:var(--muted); font-size:0.9rem;">Beszéljenek a képek helyettünk. Válogatott referenciák a közelmúlt munkáiból.</p>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://ironclad-auto.kochdigitalstudio.hu/demo/ironclad/hero-garage-wide.png" alt="Fékrendszer felújítás – utána" />
+        <div class="gallery-item-tag">BIZTONSÁG</div>
+        <div class="gallery-item-title">Fékrendszer felújítás</div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://ironclad-auto.kochdigitalstudio.hu/demo/ironclad/oil-change.png" alt="Olajszerviz" />
+        <div class="gallery-item-tag">KARBANTARTÁS</div>
+        <div class="gallery-item-title">Olajszerviz és tisztítás</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-label">KERESSEN MINKET</div>
+    <h2>Helyszín és kapcsolat</h2>
+    <div class="contact-grid">
+      <div class="contact-info-block">
+        <div class="info-row">
+          <span class="info-label">Címünk</span>
+          <span class="info-val">1117 Budapest, Budafoki út 111.</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Nyitvatartás</span>
+          <span class="info-val">Hétfő – Péntek: 08:00 – 17:00</span>
+          <span class="info-val" style="color:var(--muted); font-size:0.88rem;">Hétvégén zárva</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Telefonszám</span>
+          <span class="info-val">+36 30 123 4567</span>
+        </div>
+        <div class="contact-actions">
+          <a href="tel:+36301234567" class="btn btn-primary">Hívás most</a>
+          <a href="#" class="btn btn-outline">Útvonalterv</a>
+        </div>
+      </div>
+      <div class="map-placeholder">
+        <div class="map-pin">📍</div>
+        <div class="map-name">IronClad Auto HQ</div>
+        <div class="map-addr">Budapest, Budafoki út 111.</div>
+        <div style="font-size:0.72rem; color:var(--muted); margin-top:0.3rem; letter-spacing:0.1em;">BUDAPESTI SZERVIZPARK</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#" class="logo" style="margin-bottom:0.5rem; display:inline-flex;">
+          <span class="logo-ic">IC</span>
+          IRONCLAD
+        </a>
+        <p>Mérnöki precizitás az autószervizelésben. Átlátható folyamatok, fotós dokumentáció és szakértő csapat Budapest szívében.</p>
+        <div class="footer-social">
+          <a href="#">f</a><a href="#">in</a><a href="#">ig</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Szolgáltatások</h4>
+        <ul>
+          <li><a href="#">Időszakos szerviz</a></li>
+          <li><a href="#">Fékrendszer javítás</a></li>
+          <li><a href="#">Futómű állítás</a></li>
+          <li><a href="#">Klímatöltés</a></li>
+          <li><a href="#">OBD Diagnosztika</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>IronClad Auto</h4>
+        <ul>
+          <li><a href="#">Rólunk</a></li>
+          <li><a href="#">Munkáink</a></li>
+          <li><a href="#">Árlista</a></li>
+          <li><a href="#">GYIK</a></li>
+          <li><a href="#">Kapcsolat</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Kapcsolat</h4>
+        <ul>
+          <li>1117 Budapest,<br>Budafoki út 111.</li>
+          <li>+36 30 123 4567</li>
+          <li>H-P: 08:00 – 17:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 IronClad Auto Service. Minden jog fenntartva.</span>
+      <div class="footer-legal">
+        <a href="#">Adatvédelem</a>
+        <a href="#">ÁSZF</a>
+        <a href="#">Impresszum</a>
+      </div>
+    </div>
+    <div class="demo-notice">
+      Ez a weboldal bemutató célú demó, a <a href="https://kochdigitalstudio.hu/hu/peldak">KochDigitalStudio</a> tulajdona.
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE STRIP -->
+<div class="mobile-strip">
+  <a href="tel:+36301234567" class="btn btn-outline">📞 Hívás</a>
+  <a href="#" class="btn btn-outline">✉ Üzenet</a>
+  <a href="#contact" class="btn btn-primary">Időpont kérés</a>
+</div>
+
+<script>
+  function selectCar(btn) {
+    document.querySelectorAll('.car-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function resetCar() {
+    document.querySelectorAll('.car-btn').forEach(b => b.classList.remove('active'));
+  }
+
+  // Smooth scroll offset for fixed header
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
